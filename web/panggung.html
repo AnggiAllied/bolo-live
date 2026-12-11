@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LIVE Bolo</title>
+<style>
+@font-face{font-family:Oswald;src:url(/lib/Oswald.ttf);font-weight:200 700}
+html,body{margin:0;height:100%;background:#1b1440;overflow:hidden}
+#layar{position:fixed;left:50%;top:50%;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden;font-family:Oswald;color:#fff}
+canvas{position:absolute;inset:0;width:1080px;height:1920px}
+#atas{position:absolute;left:40px;right:40px;top:150px;display:flex;align-items:center;gap:22px;background:#3d2ad8;border:5px solid #fff;border-radius:28px;padding:14px 26px}
+#atas img{width:74px;height:74px;border-radius:16px}#atas b{font-size:50px;line-height:1.05;font-weight:700;flex:1}#atas span{font-size:34px;background:#97cf3a;color:#1b1440;border-radius:16px;padding:6px 18px;font-weight:600;white-space:nowrap}
+#gift{position:absolute;left:40px;right:40px;top:284px;display:flex;gap:12px;justify-content:center}#gift div{background:#fffd;color:#2a1c78;border-radius:16px;padding:6px 18px;font-size:29px;font-weight:600;white-space:nowrap;animation:gm .4s}@keyframes gm{from{transform:scale(.6);opacity:0}}#gift i{font-style:normal;color:#7637dc}
+#kom{position:absolute;left:60px;right:60px;top:372px;background:#fff;color:#221a44;border-radius:30px;padding:20px 32px 24px;opacity:0;transform:translateY(-30px) scale(.95);transition:.3s}#kom.on{opacity:1;transform:none}#kom small{font-size:34px;color:#7637dc;font-weight:700;display:block}#kom p{margin:2px 0 0;font-size:44px;line-height:1.22;font-weight:500;overflow-wrap:anywhere}
+#sub{position:absolute;left:60px;right:60px;top:1230px;text-align:center;font-size:72px;line-height:1.16;font-weight:700;-webkit-text-stroke:14px #1b1440;paint-order:stroke fill}#sub em{font-style:normal;color:#ffd821}
+#siapa{position:absolute;left:50%;transform:translateX(-50%);top:1160px;font-size:36px;font-weight:700;padding:2px 24px;border-radius:14px;background:#fff;color:#3d2ad8;opacity:0}#siapa.on{opacity:1}#siapa.cewek{background:#ffb3c7}
+#ban{position:absolute;left:0;right:0;top:400px;text-align:center;font-size:88px;line-height:1.12;font-weight:700;color:#ffd821;-webkit-text-stroke:18px #3d2ad8;paint-order:stroke fill;transform:scale(0);transition:transform .35s cubic-bezier(.2,1.6,.4,1)}#ban.on{transform:none}#ban small{display:block;font-size:54px;color:#fff}
+#ai{position:absolute;left:44px;top:585px;font-size:28px;font-weight:500;background:#1b1440bb;border-radius:12px;padding:4px 14px}
+#mulai{position:absolute;inset:0;background:#1b1440ee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;font-size:52px;text-align:center}#mulai button{font:700 64px Oswald;padding:24px 70px;border:0;border-radius:30px;background:#97cf3a;color:#1b1440;cursor:pointer}#mulai button:disabled{opacity:.5}
+#uji{position:fixed;left:0;right:0;bottom:0;height:64px;background:#fff;display:flex;gap:8px;align-items:center;padding:0 12px;box-sizing:border-box;font:16px system-ui;z-index:9}
+#uji input{padding:10px;border:2px solid #cbbcf5;border-radius:10px;font:inherit;min-width:0}#uji #un{width:80px}#uji #utt{font:600 13px system-ui;color:#2a1c78;max-width:110px}#uji select{width:110px}#uji #ut{flex:1}#uji button{padding:11px 16px;border:0;border-radius:10px;background:#3d2ad8;color:#fff;font:600 16px system-ui;cursor:pointer;white-space:nowrap}#uji select{padding:10px;border-radius:10px;border:2px solid #cbbcf5;font:inherit}
+</style>
+<script type="importmap">{"imports":{"three":"/lib/three.module.js"}}</script></head>
+<body><div id="layar"><canvas id="c" width="1080" height="1920"></canvas>
+<div id="atas"><img src="/model/logo_b.png" alt=""><b>BOLO BUKA KONSULTASI</b><span id="ant">Antre 0</span></div><div id="gift"></div>
+<div id="kom"><small></small><p></p></div><div id="siapa"></div><div id="sub"></div><div id="ban"></div><div id="ai">Karakter AI</div>
+<div id="mulai"><div id="muat">Memuat panggung...</div><button disabled>MULAI</button></div></div>
+<form id="uji"><b id="utt" role="status"></b><input id="un" value="Rina" maxlength="24" aria-label="Nama penonton"><input id="ut" maxlength="140" placeholder="Tulis komentar di sini, lalu Enter" autocomplete="off" aria-label="Komentar"><button>Kirim</button><select id="ug" aria-label="Gift uji"><option value="">Gift...</option></select></form>
+<script type="module" src="/panggung.js"></script></body></html>

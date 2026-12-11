@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Panel LIVE Bolo</title>
+<style>
+@font-face{font-family:Oswald;src:url(/lib/Oswald.ttf)}
+*{box-sizing:border-box}body{margin:0;background:#f3efff;color:#221a44;font:16px/1.45 system-ui,sans-serif}
+main{max-width:620px;margin:0 auto;padding:20px 16px 48px}h1{font:700 30px Oswald;margin:0 0 4px}h2{font:700 19px Oswald;margin:26px 0 8px}
+.stat{display:flex;gap:20px;flex-wrap:wrap;padding:10px 0;border-bottom:2px solid #d9cdfa}.stat b{font:700 24px Oswald;display:block}
+label{display:block;font-size:14px;margin:8px 0 3px}input{width:100%;padding:11px 12px;border:2px solid #cbbcf5;border-radius:10px;font:inherit;background:#fff}
+input:focus,button:focus-visible{outline:3px solid #97cf3a;outline-offset:1px}
+button{font:600 16px system-ui;padding:11px 15px;border:0;border-radius:10px;background:#3d2ad8;color:#fff;cursor:pointer}button.s{background:#fff;color:#3d2ad8;border:2px solid #3d2ad8}button:active{transform:translateY(1px)}
+.b{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}#log{font-size:14px;min-height:22px;margin-top:8px}
+</style></head><body><main>
+<h1>Panel LIVE Bolo</h1><div>Jawaban dan gift dibaca dari LIVE TikTok kalau tersambung.</div>
+<div class="stat"><span><b id="a">0</b>antrean</span><span><b id="d">0</b>dijawab</span><span><b id="l">0</b>disaring</span><span><b id="n">-</b>sedang dijawab</span></div>
+<h2>Kirim komentar uji</h2>
+<form id="f"><label for="nm">Nama penonton</label><input id="nm" value="Rina" maxlength="24"><label for="tk">Komentar</label><input id="tk" maxlength="140" placeholder="Contoh: skripsiku direvisi terus" autocomplete="off"><div class="b"><button>Kirim komentar</button><button type="button" class="s" id="acak">Kirim 5 contoh</button></div></form>
+<div id="log" role="status"></div>
+<h2>Sambungan TikTok</h2><form class="b" id="tk2"><input id="ak" value="bolojoki" maxlength="30" aria-label="Nama akun TikTok"><button>Sambungkan</button><button type="button" class="s" id="pt">Putuskan</button></form><p id="tt" role="status"></p>
+<h2>Bicara lewat Bolo</h2><form class="b" id="uc"><select id="ucs" aria-label="Siapa yang bicara"><option value="bolo">Bolo</option><option value="cewek">Asisten</option></select><select id="uce" aria-label="Ekspresi"><option>senang</option><option>ketawa</option><option>kaget</option><option>mikir</option><option>sedih</option><option>jahil</option><option>semangat</option></select><input id="uct" maxlength="220" placeholder="Ketik, nanti diucapkan di panggung" aria-label="Kalimat"><button>Ucapkan</button></form><p id="ucl" role="status"></p>
+<h2>Pilih komentar</h2><div id="df"></div>
+<h2>Gift uji</h2><div class="b" id="g"></div>
+<h2>Kendali siaran</h2><div class="b"><button class="s" data-a="lewati">Lewati giliran ini</button><button class="s" data-a="jeda">Jeda</button><button class="s" data-a="lanjut">Lanjut</button><button class="s" data-a="kosongkan">Kosongkan antrean</button></div>
+</main><script>
+const $=i=>document.getElementById(i),post=(u,d)=>fetch(u,{method:'POST',body:JSON.stringify(d)}).then(r=>r.json());
+const C=[['Rina','skripsiku direvisi terus, udah 8 kali'],['Dedi','tugas numpuk banget besok dikumpul'],['Sari','kak aku jomblo, gimana dong'],['Fajar','laptopku mati pas mau kumpul tugas'],['Nia','ditinggal temen kelompok, kerja sendiri'],['Budi','bang pinjam dulu seratus'],['Ayu','bolo kok kepalanya gede'],['Tono','programku error terus'],['Lina','bolo ayo nanam sawit'],['Rudi','mbg hari ini apa'],['Wati','kopdes buka jam berapa'],['Agus','bumi datar bang'],['Dina','di rumahku ada pocong'],['Yoga','tung tung sahur'],['Putri','wkwkwk'],['Eko','asdfghjkl'],['Mega','ikan haus minum apa'],['Bayu','pajak naik gimana'],['Rara', 'bolo joki itu apa bang'],['Doni', 'harganya berapa kak'],['Ika', 'cara order gimana'],['Bagas', 'ini aman nggak'],['Tiwi', 'bisa joki skripsi nggak'],['Hadi', 'bisa bikin website'],['Nanda', 'aku baru kuliah informatika'],['Reza', 'informatika banyak matematika ya'],['Rara', 'laptop buat coding yang bagus apa'],['Doni', 'belajar bahasa pemrograman apa dulu'],['Ika', 'cita-cita aku jadi programmer'],['Bagas', 'aku pengen jadi dokter'],['Tiwi', 'belum tau cita cita'],['Hadi', 'undefined terus nih'],['Nanda', 'programku error terus'],['Reza', 'dosen killer banget']];
+$('f').onsubmit=async e=>{e.preventDefault();const t=$('tk').value.trim();if(!t){$('log').textContent='Isi komentarnya dulu.';return}const r=await post('/api/komentar',{nama:$('nm').value,teks:t});$('log').textContent='Hasil: '+r.hasil;if(r.hasil=='masuk')$('tk').value=''};
+$('acak').onclick=async()=>{for(const[n,t]of C.sort(()=>Math.random()-.5).slice(0,5))await post('/api/komentar',{nama:n,teks:t});$('log').textContent='5 komentar contoh dikirim.'};
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>post('/api/atur',{aksi:b.dataset.a}));
+$('tk2').onsubmit=e=>{e.preventDefault();post('/api/tiktok',{aksi:'sambung',akun:$('ak').value})};$('pt').onclick=()=>post('/api/tiktok',{aksi:'putus'});
+const KT={mati:'Tidak tersambung',menyambung:'Sedang menyambung...',menunggu:'Menunggu LIVE',tersambung:'TERSAMBUNG',gangguan:'Gangguan'};
+$('uc').onsubmit=async e=>{e.preventDefault();const t=$('uct').value.trim();if(!t)return;$('ucl').textContent='Menyiapkan suara...';const r=await post('/api/ucap',{siapa:$('ucs').value,emosi:$('uce').value,teks:t});$('ucl').textContent=r.hasil=='masuk'?'Siap diucapkan setelah giliran ini.':'Tidak bisa: '+r.hasil;if(r.hasil=='masuk')$('uct').value=''};
+let dl='';function daftar(L){const k=JSON.stringify(L);if(k==dl)return;dl=k;const w=$('df');w.textContent=L.length?'':'Belum ada komentar yang menunggu.';for(const[i,n,t]of L){const r=document.createElement('div');r.className='b';r.style.cssText='align-items:center;margin:6px 0';const p=document.createElement('span');p.style.cssText='flex:1;min-width:180px';p.textContent=n+': '+t;r.append(p);for(const[l,a]of[['Jawab duluan','duluan'],['Buang','buang']]){const b=document.createElement('button');b.type='button';b.className='s';b.textContent=l;b.onclick=()=>post('/api/pilih',{id:i,aksi:a});r.append(b)}w.append(r)}}
+let ok=0;function st(s){daftar(s.daftar||[]);const t=s.tiktok;$('tt').textContent=(KT[t.keadaan]||t.keadaan)+(t.akun&&t.aktif?' @'+t.akun:'')+'. '+(t.keadaan=='tersambung'?t.komentar+' komentar, '+t.gift+' gift terbaca.':t.pesan);$('a').textContent=s.antrean;$('d').textContent=s.dijawab;$('l').textContent=s.dilewati;$('n').textContent=s.sekarang||'-';if(!ok){ok=1;for(const g of s.gift){const b=document.createElement('button');b.className='s';b.textContent=g.emoji+' '+g.nama+' ('+g.koin+')';b.title=g.ket;b.onclick=()=>post('/api/gift',{nama:$('nm').value,hadiah:g.nama});$('g').append(b)}}}
+setInterval(()=>fetch('/api/status').then(r=>r.json()).then(st).catch(()=>{$('log').textContent='Server mati. Jalankan MULAI.bat lagi.'}),1000);
+</script></body></html>

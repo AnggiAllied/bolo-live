@@ -1,0 +1,12 @@
+# Data pribadi dan setelan akun
+profil-siaran/
+tiktok.json
+*.log
+# Dibuat ulang otomatis
+lingkungan/
+suara/
+__pycache__/
+web_cadangan_gift/
+# Jaga-jaga
+.env*
+*.key
