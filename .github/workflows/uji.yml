@@ -1,0 +1,25 @@
+name: Uji
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  uji:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Periksa sintaks Python
+        run: python -m py_compile *.py
+      - name: Uji pencocokan jawaban
+        run: python uji_otak.py
+      - name: Uji tebakan avatar penanya
+        run: python penanya.py
+      - name: Periksa sintaks JavaScript
+        run: cp web/panggung.js /tmp/panggung.mjs && node --check /tmp/panggung.mjs

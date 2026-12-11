@@ -40,6 +40,7 @@ def tebak(nama):
 
 if __name__ == '__main__':
     U = dict(Rina='c', Dedi='l', Sari='c', Fajar='n', Nia='c', Budi='l', Ayu='c', Tono='l', Bayu='l', Putri='c', Eko='l', siti_nurhaliza99='c', andi_gaming='l', putriayu22='c', MuhammadRizky='l', rizki='n', Dwi='n', Wahyuningsih='c', Suparman='l', Kartika='c', mas_dwi='l', mbak_eka='c', xx123='n', Sulistyowati='c', Hermansyah='l', Gibran='l', Melani='c', BudiSantoso='l', user8812='n', Kevin='l', Salsabila='c', Purwanto='l')
-    for n, j in U.items():
-        if tebak(n) != j: print('SALAH', n, tebak(n), j)
-    print('uji', len(U))
+    salah = [(n, tebak(n), j) for n, j in U.items() if tebak(n) != j]
+    for x in salah: print('SALAH', *x)
+    print(len(U) - len(salah), 'dari', len(U), 'benar')
+    raise SystemExit(1 if salah else 0)
