@@ -17,7 +17,7 @@ Perintah terakhir merekam suara untuk jawaban tetap (perlu internet).
 - `MULAI.bat`: mencoba di laptop.
 - `SIARAN.bat`: membuka layar siaran tegak dan panel kendali. Tidak memulai LIVE.
 
-Cara lengkap ada di [PANDUAN.md](PANDUAN.md).
+Cara lengkap ada di [PANDUAN.md](PANDUAN.md). Alat yang dipakai ada di [ALAT.md](ALAT.md).
 
 ## Isi
 
