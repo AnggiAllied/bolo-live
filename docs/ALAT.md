@@ -1,6 +1,6 @@
 # Alat yang dipakai untuk membuat LIVE Bolo
 
-Skill Claude: **tidak ada**. Dikerjakan langsung dengan kode dan alat di bawah.
+Tidak ada skill Claude yang dipakai; dikerjakan langsung dengan kode dan alat di bawah.
 
 ## Di dalam LIVE (diperlukan supaya jalan)
 | Alat | Fungsi |

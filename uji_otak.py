@@ -1,4 +1,5 @@
 """Uji: apakah pertanyaan masuk ke topik yang benar."""
+import sys
 import otak, layanan, ngelantur
 U = {'bolo joki itu apa':'apa_bolo','harga skripsi berapa':'harga','cara order gimana kak':'pesan','ini aman ga bang':'data_pribadi','penipu ya':'tipu_jasa','berapa lama jadinya':'lama','bisa joki skripsi ga':'skripsi_joki','joki uas dong':'ujian_joki','bisa bikin website':'web_app','dijamin dapat a ga':'nilai_a','turnitin ku tinggi':'plagiat','joki itu dosa ga sih':'legal','udah follow bang':'follow','kantornya di mana':'lokasi',
 'bingung cari judul skripsi':'judul','besok sidang takut':'sidang','dosen killer banget':'dosen','gugup presentasi':'presentasi','nilai jelek ipk turun':'ipk','salah jurusan nih':'salah_jurusan','ukt mahal':'biaya_kuliah',
@@ -13,5 +14,6 @@ print(len(U) - s, 'dari', len(U), 'benar')
 E = set('ketawa kaget mikir senang sedih jahil semangat girang bingung takjub nangis malu bosan ngantuk marah panik datar lapar'.split())
 for t in layanan.SEMUA:
     for e, j, e2, c in t[2]:
-        if [x for x in e.split('>') + [e2] if x not in E]: print('EMOSI?', t[0], e, e2)
+        if [x for x in e.split('>') + [e2] if x not in E]: s += 1; print('EMOSI?', t[0], e, e2)
 print('topik', len(layanan.SEMUA) + len(ngelantur.TOPIK) + len(otak.BANK), 'kalimat', len(set(otak.semua())))
+sys.exit(1 if s else 0)

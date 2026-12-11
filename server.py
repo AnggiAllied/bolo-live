@@ -8,6 +8,7 @@ try: import edge_tts
 except ImportError: edge_tts = None
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 HERE = os.path.dirname(os.path.abspath(__file__)); WEB = os.path.join(HERE, 'web'); SUARA = os.path.join(HERE, 'suara'); PORT = 8777
+os.makedirs(SUARA, exist_ok=True)          # rekam.py juga memakai folder ini
 VOICE = {'bolo': ('id-ID-ArdiNeural', '+6%', '-6Hz'), 'cewek': ('id-ID-GadisNeural', '+8%', '+4Hz'),
          'tamu_c': ('id-ID-GadisNeural', '+2%', '+28Hz'), 'tamu_l': ('id-ID-ArdiNeural', '+2%', '+14Hz'), 'tamu_n': ('id-ID-ArdiNeural', '+4%', '+30Hz')}   # suara penanya
 KOLAM = ThreadPoolExecutor(2); kunci = threading.RLock(); ada = threading.Event(); antre = []; siap = queue.Queue(maxsize=1); klien = []; terakhir = {}
@@ -196,6 +197,6 @@ if __name__ == '__main__':
     tiktok.kabar = lambda: kirim('status', **status())
     _t = tiktok.tersimpan()
     if _t.get('aktif'): tiktok.sambung(_t.get('akun', ''), komentar_tiktok, gift)
-    os.makedirs(SUARA, exist_ok=True); threading.Thread(target=pekerja, daemon=True).start()
+    threading.Thread(target=pekerja, daemon=True).start()
     print(f'LIVE BOLO siap: http://127.0.0.1:{PORT}/  panel: http://127.0.0.1:{PORT}/panel', flush=True)
     srv = ThreadingHTTPServer(('127.0.0.1', PORT), H); srv.daemon_threads = True; srv.serve_forever()
