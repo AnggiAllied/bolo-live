@@ -40,20 +40,17 @@ Jawaban berasal dari daftar yang ditulis sendiri, bukan model AI.
 
 ## Pemasangan
 
-```powershell
-git clone https://github.com/AnggiAllied/bolo-live.git
-cd bolo-live
-python -m venv lingkungan
-lingkungan\Scripts\python -m pip install -r requirements.txt
-lingkungan\Scripts\python rekam.py
-```
+1. Pasang [Python 3.12](https://www.python.org/downloads/) dan centang **Add python.exe to PATH**.
+2. Unduh repo ini lewat **Code > Download ZIP**, lalu ekstrak.
+3. Klik dua kali `PASANG.bat` dan tunggu sampai selesai.
 
-`rekam.py` merekam suara untuk jawaban tetap dan cukup dijalankan sekali.
+`PASANG.bat` membuat folder `lingkungan`, mengunduh pustaka, dan merekam suara jawaban. Cukup dijalankan sekali.
 
 ## Menjalankan
 
 | Perintah | Kegunaan |
 |---|---|
+| `PASANG.bat` | Memasang kebutuhan, sekali saja |
 | `MULAI.bat` | Mencoba di laptop |
 | `SIARAN.bat` | Membuka layar siaran dan panel, tanpa memulai LIVE |
 
